@@ -1,6 +1,5 @@
 +++
 date = '2026-12-21T11:54:59+01:00'
-draft = true
 title = 'init'
 description = 'introduction'
 tag = ['c', 'uav']
