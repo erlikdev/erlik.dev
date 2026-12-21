@@ -21,3 +21,9 @@ theme = 'erlik'
 
 [markup.highlight]
   noClasses = false
+
+[[server.headers]]
+  for = '/pgp.asc'
+  [server.headers.values]
+    Content-Type = 'text/plain; charset=utf-8'
+    Content-Disposition = 'inline'
