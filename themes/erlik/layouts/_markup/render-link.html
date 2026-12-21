@@ -1,0 +1,7 @@
+{{- $u := urls.Parse .Destination -}}
+{{- $siteHost := (urls.Parse site.BaseURL).Host -}}
+{{- $isExternal := and $u.IsAbs (or (eq $u.Scheme "http") (eq $u.Scheme "https")) (ne $u.Host $siteHost) -}}
+<a href="{{ .Destination | safeURL }}"
+  {{- with .Title }} title="{{ . }}"{{ end }}
+  {{- if $isExternal }} class="ext-link" rel="noopener"{{ end -}}
+>{{ .Text | safeHTML }}</a>

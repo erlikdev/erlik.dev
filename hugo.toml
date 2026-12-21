@@ -1,0 +1,10 @@
+baseURL = 'https://erlik.dev/'
+locale = 'en-us'
+title = 'erlik.dev'
+theme = 'erlik'
+
+[markup.goldmark.parser]
+  wrapStandAloneImageWithinParagraph = false
+
+[markup.highlight]
+  noClasses = false

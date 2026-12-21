@@ -1,0 +1,15 @@
+{{ define "main" }}
+  <h1 class="zine-sec-head">#{{ .Title | lower }} &mdash; {{ len .Pages }} {{ cond (eq (len .Pages) 1) "entry" "entries" }}</h1>
+
+  {{- with .Content }}
+    <div class="zine-intro">{{ . }}</div>
+  {{- end }}
+
+  {{ partial "post-list.html" (dict "pages" .Pages "dateFormat" "2006-01-02" "showTags" false) }}
+
+  {{- with .Parent }}
+    <div class="term-back">
+      <a class="box-btn" href="{{ .RelPermalink }}">&larr; all {{ .Title | lower }}</a>
+    </div>
+  {{- end }}
+{{ end }}

@@ -1,0 +1,21 @@
+{{ define "main" }}
+  {{- $banner := .Params.banner | default site.Params.bannerImage }}
+  {{- with $banner }}
+    <div class="zine-banner">
+      <img class="dither-frame" src="{{ . | relURL }}" width="590" height="160" alt="">
+    </div>
+  {{- end }}
+
+  {{- with .Content }}
+    <div class="zine-intro">{{ . }}</div>
+  {{- end }}
+
+  <h1 class="zine-sec-head">{{ .Title | lower }} &mdash; {{ len .Pages }} {{ cond (eq (len .Pages) 1) "entry" "entries" }}</h1>
+
+  {{- range .Pages.GroupByDate "2006" }}
+    {{- if ne .Key "0001" }}
+      <h2 class="zine-year">{{ .Key }}</h2>
+    {{- end }}
+    {{ partial "post-list.html" (dict "pages" .Pages "dateFormat" "2006-01-02" "showTags" true) }}
+  {{- end }}
+{{ end }}

@@ -1,0 +1,166 @@
+/* syntax.css — nocturnal moss, bone, verdigris, ochre, and sage Chroma highlighting */
+
+.chroma {
+  color: var(--fg);
+  background: transparent;
+}
+
+/* Line wrapper & highlighted line */
+.chroma .line {
+  display: block;
+  padding: 0 1rem;
+}
+
+.chroma .line.hl {
+  background: color-mix(in srgb, var(--ochre) 14%, transparent);
+  box-shadow: inset 2px 0 0 var(--ochre);
+}
+
+/* Inline line numbers (linenos=inline) */
+.chroma .ln {
+  display: inline-block;
+  min-width: 2.25ch;
+  margin-right: 1rem;
+  text-align: right;
+  color: var(--fg-dim);
+  user-select: none;
+}
+
+/* Table line numbers (linenos=true / linenos=table) */
+.prose .chroma table.lntable {
+  display: table;
+  width: 100%;
+  margin: 0;
+  border: 0;
+  border-collapse: collapse;
+}
+
+.prose .chroma .lntd {
+  padding: 0;
+  border: 0;
+  vertical-align: top;
+}
+
+.prose .chroma .lntd:first-child {
+  width: 1%;
+  border-right: 1px solid var(--border);
+  background: var(--bg-elev);
+  user-select: none;
+}
+
+.prose .chroma .lntd:first-child pre {
+  padding: 0.85rem 0.65rem;
+  text-align: right;
+  overflow: visible;
+}
+
+.prose .chroma .lntd:first-child .line {
+  padding: 0;
+}
+
+.prose .chroma .lntd:first-child .lnt {
+  margin-right: 0;
+  color: var(--fg-dim);
+}
+
+.prose .chroma .lntd:last-child {
+  width: 99%;
+  max-width: 0;
+}
+
+.prose .chroma .lntd:last-child pre {
+  padding: 0.85rem 0;
+}
+
+/* Comments */
+.chroma .c,
+.chroma .ch,
+.chroma .cm,
+.chroma .c1,
+.chroma .cs {
+  color: var(--syn-comment);
+  font-style: italic;
+}
+
+/* Preprocessor directives & includes */
+.chroma .cp,
+.chroma .cpf {
+  color: var(--syn-preproc);
+}
+
+/* Keywords & types */
+.chroma .k,
+.chroma .kc,
+.chroma .kd,
+.chroma .kn,
+.chroma .kp,
+.chroma .kr,
+.chroma .kt,
+.chroma .nt {
+  color: var(--syn-keyword);
+}
+
+/* Strings */
+.chroma .s,
+.chroma .sa,
+.chroma .sb,
+.chroma .sc,
+.chroma .dl,
+.chroma .sd,
+.chroma .s2,
+.chroma .se,
+.chroma .sh,
+.chroma .si,
+.chroma .sx,
+.chroma .sr,
+.chroma .s1,
+.chroma .ss {
+  color: var(--syn-string);
+}
+
+/* Numbers & constants */
+.chroma .m,
+.chroma .mb,
+.chroma .mf,
+.chroma .mh,
+.chroma .mi,
+.chroma .il,
+.chroma .mo,
+.chroma .no {
+  color: var(--syn-number);
+}
+
+/* Functions, classes, builtins, attributes */
+.chroma .na,
+.chroma .nb,
+.chroma .nc,
+.chroma .nd,
+.chroma .ne,
+.chroma .nf,
+.chroma .fm {
+  color: var(--syn-func);
+}
+
+/* Operators & punctuation */
+.chroma .o,
+.chroma .ow,
+.chroma .p {
+  color: var(--syn-op);
+}
+
+/* Diffs & emphasis */
+.chroma .gd {
+  color: var(--rust);
+}
+
+.chroma .gi {
+  color: var(--sage);
+}
+
+.chroma .ge {
+  font-style: italic;
+}
+
+.chroma .gs {
+  font-weight: 600;
+}

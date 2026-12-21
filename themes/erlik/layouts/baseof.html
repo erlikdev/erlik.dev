@@ -1,0 +1,31 @@
+{{- $isCover := and .IsHome (site.Params.coverHome | default true) -}}
+<!DOCTYPE html>
+<html lang="{{ site.Language.Locale }}" dir="{{ or site.Language.Direction `ltr` }}"
+  {{- with site.Params.colorScheme -}}
+    {{- if ne . "auto" }} data-theme="{{ . }}"{{- end -}}
+  {{- end -}}
+>
+<head>
+  {{ partial "head.html" . }}
+</head>
+<body{{- if site.Params.monochromeImages }} class="mono-photos"{{- end }}>
+  <a class="skip-link" href="#main">Skip to content</a>
+  {{- if $isCover }}
+    <main id="main" class="cover-stage">
+      {{ block "main" . }}{{ end }}
+    </main>
+  {{- else }}
+    <div class="zine-shell">
+      <header class="zine-head">
+        {{ partial "header.html" . }}
+      </header>
+      <main id="main" class="zine-main">
+        {{ block "main" . }}{{ end }}
+      </main>
+      <footer class="zine-foot">
+        {{ partial "footer.html" . }}
+      </footer>
+    </div>
+  {{- end }}
+</body>
+</html>

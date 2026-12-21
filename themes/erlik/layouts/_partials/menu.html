@@ -1,0 +1,41 @@
+{{- $page := .page }}
+{{- $menuID := .menuID }}
+{{- $navClass := .navClass | default "zine-nav" }}
+{{- $showRss := .showRss | default false }}
+
+{{- with index site.Menus $menuID }}
+  <nav class="{{ $navClass }}" aria-label="Primary">
+    {{- partial "inline/menu/walk.html" (dict "page" $page "menuEntries" .) }}
+    {{- if $showRss }}
+      {{- with site.Home.OutputFormats.Get "rss" }}
+        <a class="box-btn" href="{{ .RelPermalink }}">rss</a>
+      {{- end }}
+    {{- end }}
+  </nav>
+{{- end }}
+
+{{- define "_partials/inline/menu/walk.html" }}
+  {{- $page := .page }}
+  {{- range .menuEntries }}
+    {{- $href := .URL | default .PageRef }}
+    {{- $attrs := dict "href" $href "class" "box-btn" }}
+    {{- if $page.IsMenuCurrent .Menu . }}
+      {{- $attrs = merge $attrs (dict "class" "box-btn is-active" "aria-current" "page") }}
+    {{- else if and (ne .URL "/") ($page.HasMenuCurrent .Menu .) }}
+      {{- $attrs = merge $attrs (dict "class" "box-btn is-active" "aria-current" "true") }}
+    {{- end }}
+    {{- $name := .Name }}
+    {{- with .Identifier }}
+      {{- with T . }}
+        {{- $name = . }}
+      {{- end }}
+    {{- end }}
+    <a
+      {{- range $k, $v := $attrs }}
+        {{- with $v }}
+          {{- printf " %s=%q" $k $v | safeHTMLAttr }}
+        {{- end }}
+      {{- end -}}
+    >{{ $name }}</a>
+  {{- end }}
+{{- end }}

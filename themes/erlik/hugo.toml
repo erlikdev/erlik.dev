@@ -1,0 +1,60 @@
+baseURL = 'https://example.org/'
+locale = 'en-US'
+title = 'My New Hugo Project'
+
+[params]
+  description = 'Quiet notes on software, unix tools, and writing things small enough to hold in your head.'
+  author = ''
+  colorScheme = 'dark'
+  coverHome = true
+  coverImage = '/images/cover.png'
+  coverCaption = 'small tools, quiet notes, plain files....'
+  bannerImage = '/images/banner.png'
+  monochromeImages = true
+  showDescriptions = true
+  toc = false
+  footerNote = '0 bytes js'
+  mainSections = ['posts']
+  feedSections = ['posts', 'notes']
+
+[menus]
+  [[menus.main]]
+    name = 'posts'
+    pageRef = '/posts'
+    url = '/posts/'
+    weight = 10
+
+  [[menus.main]]
+    name = 'notes'
+    pageRef = '/notes'
+    url = '/notes/'
+    weight = 20
+
+  [[menus.main]]
+    name = 'tags'
+    pageRef = '/tags'
+    url = '/tags/'
+    weight = 30
+
+  [[menus.main]]
+    name = 'now'
+    pageRef = '/now'
+    url = '/now/'
+    weight = 40
+
+  [[menus.main]]
+    name = 'links'
+    pageRef = '/links'
+    url = '/links/'
+    weight = 50
+
+  [[menus.main]]
+    name = 'about'
+    pageRef = '/about'
+    url = '/about/'
+    weight = 60
+
+[module]
+  [module.hugoVersion]
+    extended = false
+    min = '0.146.0'

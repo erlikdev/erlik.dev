@@ -1,0 +1,12 @@
+{{ define "main" }}
+  <section class="not-found">
+    <p class="not-found-code">404</p>
+    <p class="not-found-msg">nothing lives at this path....</p>
+    <div class="not-found-links">
+      <a class="box-btn" href="{{ site.Home.RelPermalink }}">&larr; cover</a>
+      {{- with site.GetPage "/posts" }}
+        <a class="box-btn" href="{{ .RelPermalink }}">posts</a>
+      {{- end }}
+    </div>
+  </section>
+{{ end }}

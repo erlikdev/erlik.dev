@@ -1,0 +1,10 @@
+{{- $page := .page }}
+{{- $taxonomy := .taxonomy }}
+
+{{- with $page.GetTerms $taxonomy }}
+  <span class="zine-mini-tags">
+    {{- range . }}
+      <a href="{{ .RelPermalink }}">#{{ .LinkTitle | lower }}</a>
+    {{- end }}
+  </span>
+{{- end }}

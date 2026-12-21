@@ -1,0 +1,381 @@
+/* layout.css — Neocities threshold cover + 590px-locked reading room */
+
+/* Threshold cover landing page */
+.cover-stage {
+  min-height: 100dvh;
+  display: grid;
+  place-items: center;
+  padding: 2rem 1.25rem;
+}
+
+.cover-box {
+  width: 100%;
+  max-width: var(--cover-w);
+  text-align: center;
+}
+
+.cover-caption {
+  margin: 1.5rem 0 1.25rem;
+  font-family: var(--font-mono);
+  font-size: clamp(0.95rem, 2.2vw, 1.12rem);
+  letter-spacing: 0.04em;
+  color: var(--fg);
+}
+
+.cover-nav {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 0.55rem;
+}
+
+/* Inner zine shell (598px content width = exact 1:1 fit for 590px banners) */
+.zine-shell {
+  max-width: calc(var(--content-w) + 2.5rem);
+  width: 100%;
+  margin: 0 auto;
+  padding: clamp(1.5rem, 4vw, 3rem) 1.25rem 2rem;
+  min-height: 100dvh;
+  display: flex;
+  flex-direction: column;
+}
+
+.zine-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.75rem 1.25rem;
+  padding-bottom: 1.15rem;
+  margin-bottom: 2rem;
+  border-bottom: 1px solid var(--border);
+}
+
+.zine-site {
+  font-family: var(--font-mono);
+  font-size: 0.92rem;
+  color: var(--fg);
+  text-decoration: none;
+  letter-spacing: 0.03em;
+}
+
+.zine-site:hover {
+  color: var(--sage);
+}
+
+.zine-nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+}
+
+.zine-main {
+  flex: 1;
+}
+
+/* 590x160 dithered section banner */
+.zine-banner {
+  margin-bottom: 1.85rem;
+}
+
+.zine-intro {
+  margin: 0 0 2rem;
+  font-family: var(--font-mono);
+  font-size: 0.88rem;
+  color: var(--fg-muted);
+}
+
+.zine-intro p {
+  margin: 0 0 0.75rem;
+}
+
+.zine-intro p:last-child {
+  margin-bottom: 0;
+}
+
+.zine-sec-head {
+  margin: 0 0 1rem;
+  font-family: var(--font-mono);
+  font-size: 0.76rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--fg-dim);
+}
+
+.zine-year {
+  margin: 1.75rem 0 0.65rem;
+  font-family: var(--font-mono);
+  font-size: 0.76rem;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  color: var(--ochre);
+}
+
+/* Dashed list of posts */
+.zine-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.zine-list li {
+  padding: 0.95rem 0;
+  border-top: 1px dashed var(--border);
+}
+
+.zine-list li:last-child {
+  border-bottom: 1px dashed var(--border);
+}
+
+.zine-list-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 0.35rem 1rem;
+}
+
+.zine-list-title {
+  font-size: 1.05rem;
+  font-weight: 500;
+  color: var(--fg);
+  text-decoration: none;
+}
+
+.zine-list-title:hover {
+  color: var(--sage);
+}
+
+.zine-list time {
+  font-family: var(--font-mono);
+  font-size: 0.8rem;
+  font-variant-numeric: tabular-nums;
+  color: var(--fg-muted);
+}
+
+.zine-list-desc {
+  margin: 0.25rem 0 0.55rem;
+  font-size: 0.9rem;
+  color: var(--fg-muted);
+  line-height: 1.55;
+}
+
+.zine-mini-tags {
+  display: inline-flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+}
+
+.zine-mini-tags a {
+  padding: 0.1rem 0.42rem;
+  border: 1px solid var(--border);
+  background: var(--bg-elev);
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  color: var(--fg-muted);
+  text-decoration: none;
+}
+
+.zine-mini-tags a:hover {
+  border-color: var(--fg);
+  color: var(--fg);
+}
+
+/* Notes micro-log stream */
+.note-stream {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.note-item {
+  padding: 1.25rem 0;
+  border-top: 1px dashed var(--border);
+}
+
+.note-item:last-child {
+  border-bottom: 1px dashed var(--border);
+}
+
+.note-head {
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 0.4rem 0.7rem;
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+}
+
+.note-date {
+  color: var(--ochre);
+  text-decoration: none;
+  font-variant-numeric: tabular-nums;
+}
+
+.note-date:hover {
+  color: var(--fg);
+}
+
+.note-body {
+  margin-top: 0.6rem;
+}
+
+.zine-empty {
+  font-family: var(--font-mono);
+  font-size: 0.86rem;
+  color: var(--fg-muted);
+}
+
+/* Article metadata & ToC */
+.lofi-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.4rem 0.65rem;
+  margin: 0.4rem 0 0;
+  font-family: var(--font-mono);
+  font-size: 0.8rem;
+  font-variant-numeric: tabular-nums;
+  color: var(--fg-muted);
+}
+
+.zine-toc {
+  margin: 0 0 1.85rem;
+  border: 1px solid var(--border-strong);
+  background: var(--bg-elev);
+  padding: 0.55rem 0.9rem;
+}
+
+.zine-toc summary {
+  cursor: pointer;
+  font-family: var(--font-mono);
+  font-size: 0.74rem;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--ochre);
+}
+
+.zine-toc nav {
+  margin-top: 0.6rem;
+}
+
+.zine-toc ul {
+  list-style: none;
+  margin: 0;
+  padding-left: 0.9rem;
+  font-family: var(--font-mono);
+  font-size: 0.8rem;
+}
+
+.zine-toc > nav > ul {
+  padding-left: 0;
+}
+
+.zine-toc li {
+  margin: 0.25rem 0;
+}
+
+.zine-toc a {
+  color: var(--fg-muted);
+  text-decoration: none;
+}
+
+.zine-toc a:hover {
+  color: var(--fg);
+}
+
+/* Prev / Next chips */
+.lofi-nav-bar {
+  margin-top: 2.35rem;
+  padding-top: 1.15rem;
+  border-top: 1px solid var(--border);
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 0.65rem;
+}
+
+.lofi-nav-next {
+  margin-left: auto;
+}
+
+/* Taxonomy term list */
+.term-list {
+  list-style: none;
+  margin: 1.25rem 0 0;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.55rem;
+}
+
+.term-count {
+  color: var(--fg-dim);
+  font-variant-numeric: tabular-nums;
+}
+
+.box-btn.is-active .term-count {
+  color: inherit;
+}
+
+.term-back {
+  margin-top: 1.75rem;
+}
+
+/* 404 */
+.not-found {
+  padding: 2rem 0;
+}
+
+.not-found-code {
+  margin: 0 0 0.4rem;
+  font-family: var(--font-mono);
+  font-size: 2rem;
+  font-weight: 600;
+  color: var(--ochre);
+  line-height: 1.1;
+}
+
+.not-found-msg {
+  margin: 0 0 1.5rem;
+  font-family: var(--font-mono);
+  font-size: 0.92rem;
+  color: var(--fg-muted);
+}
+
+.not-found-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.55rem;
+}
+
+/* Footer */
+.zine-foot {
+  margin-top: auto;
+  padding-top: 3rem;
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  color: var(--fg-dim);
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 0.5rem 1.25rem;
+}
+
+.footer-left,
+.footer-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem 0.9rem;
+}
+
+.zine-foot a {
+  color: var(--fg-muted);
+  text-decoration: none;
+}
+
+.zine-foot a:hover {
+  color: var(--fg);
+}

@@ -1,0 +1,39 @@
+{{ define "main" }}
+  {{- with .Params.banner }}
+    <div class="zine-banner">
+      <img class="dither-frame" src="{{ . | relURL }}" width="590" height="160" alt="">
+    </div>
+  {{- end }}
+
+  {{- with .Content }}
+    <div class="zine-intro">{{ . }}</div>
+  {{- end }}
+
+  <h1 class="zine-sec-head">{{ .Title | lower }} &mdash; {{ len .Pages }} {{ cond (eq (len .Pages) 1) "entry" "entries" }}</h1>
+
+  {{- if .Pages }}
+    <ul class="note-stream">
+      {{- range .Pages }}
+        <li class="note-item" id="{{ .File.ContentBaseName }}">
+          <div class="note-head">
+            {{- if not .Date.IsZero }}
+              <a class="note-date" href="{{ .RelPermalink }}">
+                <time datetime="{{ .Date.Format `2006-01-02T15:04:05Z07:00` }}">{{ .Date.Format "Jan 2, 2006" }}</time>
+              </a>
+            {{- else }}
+              <a class="note-date" href="{{ .RelPermalink }}">#</a>
+            {{- end }}
+            {{- with .GetTerms "tags" }}
+              {{ partial "terms.html" (dict "taxonomy" "tags" "page" .) }}
+            {{- end }}
+          </div>
+          <div class="note-body prose">
+            {{ .Content }}
+          </div>
+        </li>
+      {{- end }}
+    </ul>
+  {{- else }}
+    <p class="zine-empty">nothing logged yet.</p>
+  {{- end }}
+{{ end }}

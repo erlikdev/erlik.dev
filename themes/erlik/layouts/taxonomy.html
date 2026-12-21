@@ -1,0 +1,18 @@
+{{ define "main" }}
+  <h1 class="zine-sec-head">{{ .Title | lower }} &mdash; {{ len .Data.Terms }} {{ cond (eq (len .Data.Terms) 1) "term" "terms" }}</h1>
+
+  {{- with .Content }}
+    <div class="zine-intro">{{ . }}</div>
+  {{- end }}
+
+  <ul class="term-list">
+    {{- range .Data.Terms.Alphabetical }}
+      <li>
+        <a class="box-btn" href="{{ .Page.RelPermalink }}">
+          <span>#{{ .Page.LinkTitle | lower }}</span>
+          <span class="term-count">{{ .Count }}</span>
+        </a>
+      </li>
+    {{- end }}
+  </ul>
+{{ end }}

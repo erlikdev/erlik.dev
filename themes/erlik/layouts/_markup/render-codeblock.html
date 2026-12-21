@@ -1,0 +1,11 @@
+{{- $res := transform.HighlightCodeBlock . (dict "noClasses" false) -}}
+{{- $title := .Attributes.title -}}
+<div class="codeblock">
+  {{- if or $title .Type }}
+  <div class="codeblock-head">
+    {{- with $title }}<span class="codeblock-title">{{ . }}</span>{{- end }}
+    {{- with .Type }}<span class="codeblock-lang">{{ . }}</span>{{- end }}
+  </div>
+  {{- end }}
+  {{ $res.Wrapped }}
+</div>

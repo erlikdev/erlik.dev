@@ -1,0 +1,32 @@
+{{ define "main" }}
+  {{- if (site.Params.coverHome | default true) }}
+    {{- $cover := site.Params.coverImage | default "/images/cover.png" }}
+    {{- $caption := or site.Params.coverCaption (.Content | plainify | strings.TrimSpace) }}
+    <div class="cover-box">
+      <img class="dither-frame is-hero" src="{{ $cover | relURL }}" width="520" height="320" alt="{{ site.Title }}">
+      {{- with $caption }}
+        <p class="cover-caption">{{ . }}</p>
+      {{- end }}
+      {{ partial "menu.html" (dict "menuID" "main" "page" . "navClass" "cover-nav" "showRss" true) }}
+    </div>
+  {{- else }}
+    {{- with site.Params.bannerImage }}
+      <div class="zine-banner">
+        <img class="dither-frame" src="{{ . | relURL }}" width="590" height="160" alt="">
+      </div>
+    {{- end }}
+
+    {{- with .Content }}
+      <div class="zine-intro">{{ . }}</div>
+    {{- end }}
+
+    {{- $sections := site.Params.mainSections | default (slice "posts") }}
+    {{- $posts := where site.RegularPages "Section" "in" $sections }}
+    {{- if not $posts }}
+      {{- $posts = where site.RegularPages "Date" "ne" (time.AsTime "0001-01-01T00:00:00Z") }}
+    {{- end }}
+
+    <h1 class="zine-sec-head">writing &mdash; {{ len $posts }} {{ cond (eq (len $posts) 1) "entry" "entries" }}</h1>
+    {{ partial "post-list.html" (dict "pages" $posts "dateFormat" "2006-01-02" "showTags" true) }}
+  {{- end }}
+{{ end }}

@@ -1,0 +1,18 @@
+<div class="footer-left">
+  <span>&copy; {{ now.Year }} {{ or site.Params.author site.Title }}</span>
+  {{- with site.Params.footerNote }}
+    <span>&middot;</span>
+    <span>{{ . }}</span>
+  {{- end }}
+</div>
+<div class="footer-links">
+  {{- range site.Params.links }}
+    <a href="{{ .url }}" rel="noopener">{{ .name }}</a>
+  {{- end }}
+  {{- with site.Home.OutputFormats.Get "rss" }}
+    <a href="{{ .RelPermalink }}">rss</a>
+  {{- end }}
+  {{- if (site.Params.coverHome | default true) }}
+    <a href="{{ site.Home.RelPermalink }}">cover</a>
+  {{- end }}
+</div>
