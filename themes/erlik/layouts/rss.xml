@@ -11,6 +11,14 @@
 {{- if ge $limit 1 -}}
   {{- $pages = $pages | first $limit -}}
 {{- end -}}
+{{- $contact := "" -}}
+{{- with site.Params.email -}}
+  {{- $contact = cond (ne site.Params.author "") (printf "%s (%s)" . site.Params.author) . -}}
+{{- else -}}
+  {{- with site.Params.author -}}
+    {{- $contact = . -}}
+  {{- end -}}
+{{- end -}}
 {{- printf "<?xml version=\"1.0\" encoding=\"utf-8\" standalone=\"yes\"?>" | safeHTML }}
 {{- printf "\n<?xml-stylesheet href=%q type=\"text/xsl\"?>" ("/rss.xsl" | relURL) | safeHTML }}
 <rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
@@ -20,7 +28,7 @@
     <description>Recent content {{ if ne .Title .Site.Title }}{{ with .Title }}in {{ . }} {{ end }}{{ end }}on {{ .Site.Title }}</description>
     <generator>Hugo</generator>
     <language>{{ site.Language.Locale }}</language>
-    {{- with .Site.Params.author }}
+    {{- with $contact }}
     <managingEditor>{{ . }}</managingEditor>
     {{- end }}
     {{- if not .Date.IsZero }}
@@ -36,7 +44,7 @@
       <title>{{ .Title }}</title>
       <link>{{ .Permalink }}</link>
       <pubDate>{{ .Date.Format "Mon, 02 Jan 2006 15:04:05 -0700" | safeHTML }}</pubDate>
-      {{- with site.Params.author }}
+      {{- with $contact }}
       <author>{{ . }}</author>
       {{- end }}
       <guid>{{ .Permalink }}</guid>

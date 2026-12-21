@@ -3,6 +3,19 @@ locale = 'en-us'
 title = 'erlik.dev'
 theme = 'erlik'
 
+[params]
+  email = 'erlik@erlik.dev'
+  pgp = '/pgp.asc'
+  pgpFingerprint = '819F 4862 CAF2 DE8D D276 6BC4 7AE7 B5C5 761F 31DA'
+
+  [[params.links]]
+    name = 'email'
+    url = 'mailto:erlik@erlik.dev'
+
+  [[params.links]]
+    name = 'pgp'
+    url = '/pgp.asc'
+
 [markup.goldmark.parser]
   wrapStandAloneImageWithinParagraph = false
 
